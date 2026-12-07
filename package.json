@@ -1,0 +1,11 @@
+{
+  "name": "new-book-recommender",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test netlify/recommender.test.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3"
+  }
+}

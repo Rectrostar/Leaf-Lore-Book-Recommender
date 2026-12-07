@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <title>Leaf &amp; Lore — Book recommendations</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Leaf and Lore home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>leaf <span class="brand-amp">&amp;</span> lore</span>
+      </a>
+      <span class="topbar-note">A little more of what you love</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+          <h1 id="page-title">Find a book<br>that <em>feels right.</em></h1>
+          <p class="hero-description">
+            Tell us a book you love. We’ll find your next favorite from a library
+            of readers’ picks.
+          </p>
+        </div>
+
+        <div class="search-panel">
+          <form id="search-form" autocomplete="off">
+            <label for="book-search">A book you’ve enjoyed</label>
+            <div class="search-row">
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                  <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input
+                  id="book-search"
+                  name="title"
+                  type="search"
+                  placeholder="Try “Pride and Prejudice”"
+                  aria-autocomplete="list"
+                  aria-controls="search-suggestions"
+                  aria-expanded="false"
+                  required
+                >
+              </div>
+              <button id="submit-button" type="submit">
+                <span>Find my next read</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div id="search-suggestions" class="suggestions" role="listbox" hidden></div>
+          </form>
+          <p class="search-hint"><span class="sparkle" aria-hidden="true">✳</span> Search by title — we’ll take it from there.</p>
+        </div>
+
+        <div class="hero-decoration" aria-hidden="true">
+          <span class="decoration-sun"></span>
+          <span class="decoration-arc"></span>
+          <span class="decoration-star">✳</span>
+          <span class="decoration-dot"></span>
+        </div>
+      </section>
+
+      <section id="results-section" class="results-section" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL BOOKSHELF</p>
+            <h2 id="results-title">A good place to begin</h2>
+          </div>
+          <p id="results-subtitle" class="results-subtitle">A few thoughtful picks, just for you.</p>
+        </div>
+
+        <div id="status-message" class="status-message" role="status">
+          <span class="status-icon" aria-hidden="true">✳</span>
+          <span>Search for a book above to see your recommendations.</span>
+        </div>
+        <div id="book-grid" class="book-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-brand">leaf <span>&amp;</span> lore</span>
+      <span>Made for readers who always need one more book.</span>
+    </footer>
+  </body>
+</html>
