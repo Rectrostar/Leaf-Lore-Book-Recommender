@@ -1,10 +1,21 @@
 import { createReadStream } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "csv-parse";
-import { createRecommender } from "../recommender.mjs";
+import { createCatalog, createRecommender } from "../recommender.mjs";
 
 const dataDirectory = process.cwd();
 let recommenderPromise;
+let catalogPromise;
+
+function getCatalog() {
+  if (!catalogPromise) {
+    catalogPromise = createCatalog(csvRows("Books.csv")).catch((error) => {
+      catalogPromise = undefined;
+      throw error;
+    });
+  }
+  return catalogPromise;
+}
 
 function csvRows(filename) {
   return createReadStream(resolve(dataDirectory, filename)).pipe(
@@ -34,8 +45,8 @@ export default async function handler(request) {
   const url = new URL(request.url);
 
   if (request.method === "GET" && url.pathname === "/api/search") {
-    const recommender = await getRecommender();
-    return Response.json({ books: recommender.search(url.searchParams.get("q") ?? "") });
+    const catalog = await getCatalog();
+    return Response.json({ books: catalog.search(url.searchParams.get("q") ?? "") });
   }
 
   if (request.method === "POST" && url.pathname === "/api/recommend") {

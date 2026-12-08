@@ -22,6 +22,53 @@ function compareTitles(left, right) {
   return left.title.localeCompare(right.title, undefined, { sensitivity: "base" });
 }
 
+export async function createCatalog(bookRows) {
+  const catalog = new Map();
+
+  for await (const row of bookRows) {
+    const isbn = String(row.ISBN ?? "").trim();
+    const title = String(row["Book-Title"] ?? "").trim();
+    if (!isbn || !title) continue;
+
+    const author = String(row["Book-Author"] ?? "").trim();
+    let book = catalog.get(title);
+    if (!book) {
+      book = { title, author, isbns: new Set(), ratings: 0 };
+      catalog.set(title, book);
+    }
+    book.isbns.add(isbn);
+  }
+
+  const titles = [...catalog.values()];
+  function search(query, limit = 8) {
+    const normalizedQuery = normalize(query);
+    if (!normalizedQuery) return [];
+    return titles
+      .filter((book) => normalize(book.title).includes(normalizedQuery))
+      .sort((left, right) => {
+        const leftTitle = normalize(left.title);
+        const rightTitle = normalize(right.title);
+        const prefixOrder =
+          Number(!leftTitle.startsWith(normalizedQuery)) -
+          Number(!rightTitle.startsWith(normalizedQuery));
+        return prefixOrder || compareTitles(left, right);
+      })
+      .slice(0, limit)
+      .map((book) => ({
+        title: book.title,
+        author: book.author,
+        image_urls: [...book.isbns]
+          .slice(0, 8)
+          .map((isbn) =>
+            `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-M.jpg?default=false`,
+          ),
+        ratings: 0,
+      }));
+  }
+
+  return { search };
+}
+
 export async function createRecommender(bookRows, ratingRows) {
   const catalog = new Map();
   const booksByIsbn = new Map();
