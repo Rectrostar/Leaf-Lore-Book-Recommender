@@ -1,5 +1,8 @@
 # Leaf & Lore Book Recommender
 
+[Live Demo](https://leaf-lore-book-recommender.netlify.app)
+[GitHub Repository](https://github.com/Rectrostar/Leaf-Lore-Book-Recommender)
+
 A full-stack, dual-runtime book recommendation system built on the Book-Crossing catalog. Leaf & Lore uses reader-rating similarity when sufficient overlap is available and a title/author fallback for sparse or unrated books.
 
 ## Highlights
